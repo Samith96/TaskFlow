@@ -1,0 +1,71 @@
+/* Simple, responsive styling. Colours live in CSS variables so they are easy to change. */
+:root {
+  --bg: #f5f6f4;
+  --surface: #ffffff;
+  --text: #1d2521;
+  --muted: #66716b;
+  --brand: #1f6f5c;
+  --danger: #b3382c;
+  --border: #dde2de;
+  --low: #5b8def;
+  --medium: #e0a030;
+  --high: #d1493b;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--text);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); }
+h1 { margin: 0; font-size: 1.5rem; }
+.container { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+.center-text { text-align: center; padding: 24px; }
+.muted { color: var(--muted); font-size: 0.9rem; }
+.error { background: #fbeae8; color: var(--danger); padding: 10px 12px; border-radius: 6px; }
+
+input, select {
+  font: inherit; padding: 10px 12px; border: 1px solid var(--border);
+  border-radius: 6px; background: var(--surface); min-width: 0;
+}
+input:focus-visible, select:focus-visible, button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.btn {
+  font: inherit; padding: 10px 16px; border: 0; border-radius: 6px;
+  background: var(--brand); color: #fff; cursor: pointer;
+}
+.btn:disabled { opacity: 0.6; cursor: not-allowed; }
+.btn-ghost { background: transparent; color: var(--brand); padding: 6px 10px; }
+.btn-danger { background: transparent; color: var(--danger); padding: 6px 10px; }
+
+/* Login / Register */
+.auth-page { min-height: 100vh; display: grid; place-items: center; padding: 16px; }
+.auth-card {
+  width: 100%; max-width: 380px; background: var(--surface); padding: 28px;
+  border: 1px solid var(--border); border-radius: 10px; display: grid; gap: 14px;
+}
+.auth-card label { display: grid; gap: 6px; font-size: 0.9rem; }
+
+/* Dashboard */
+.topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.task-form { display: grid; grid-template-columns: 2fr 2fr auto auto; gap: 8px; margin-bottom: 16px; }
+.filters { display: flex; gap: 8px; align-items: center; margin: 16px 0; }
+.filters .muted { margin-left: auto; }
+.chip { font: inherit; text-transform: capitalize; padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); cursor: pointer; }
+.chip-active { background: var(--brand); color: #fff; border-color: var(--brand); }
+
+.task-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.task {
+  display: flex; align-items: center; gap: 12px; background: var(--surface);
+  border: 1px solid var(--border); border-left: 4px solid var(--medium);
+  border-radius: 8px; padding: 12px;
+}
+.priority-low { border-left-color: var(--low); }
+.priority-high { border-left-color: var(--high); }
+.task-body { flex: 1; display: grid; gap: 2px; min-width: 0; }
+.task-body input { width: 100%; }
+.task-title { font-weight: 600; overflow-wrap: anywhere; }
+.task-done .task-title { text-decoration: line-through; color: var(--muted); }
+.badge { font-size: 0.75rem; color: var(--muted); }
+
+@media (max-width: 640px) {
+  .task-form { grid-template-columns: 1fr; }
+  .task { flex-wrap: wrap; }
+}
