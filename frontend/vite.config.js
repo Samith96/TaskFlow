@@ -1,11 +1,12 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import tailwindcss from '@tailwindcss/vite'; // Tailwind v4 runs as a Vite plugin (no tailwind.config.js needed)
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), tailwindcss()],
   server: {
     port: 5173,
-    // Forward any request starting with /api to the backend (avoids CORS issues in development)
+    // Forward /api requests to the backend during development
     proxy: { '/api': 'http://localhost:5000' },
   },
 });
