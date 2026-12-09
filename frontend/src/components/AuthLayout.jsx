@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import { Check, ListChecks } from 'lucide-react';
 import ThemeToggle from './ThemeToggle.jsx';
+import LoginBackdrop from './LoginBackdrop.jsx';
 
 // Fake tasks shown in the brand panel purely as decoration.
 const SAMPLE = [
@@ -15,7 +16,9 @@ export default function AuthLayout({ title, subtitle, footer, children }) {
   return (
     <main className="grid min-h-screen lg:grid-cols-2">
       {/* ----- Left: brand panel ----- */}
-      <section className="relative hidden flex-col justify-between overflow-hidden bg-[#2a2478] p-12 text-white lg:flex">
+      <section className="relative isolate hidden flex-col justify-between overflow-hidden bg-[#2a2478] p-12 text-white lg:flex">
+        <LoginBackdrop />
+
         <div className="flex items-center gap-2.5 text-xl font-extrabold">
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/15">
             <ListChecks size={22} />
@@ -63,6 +66,9 @@ export default function AuthLayout({ title, subtitle, footer, children }) {
 
       {/* ----- Right: form ----- */}
       <section className="relative grid place-items-center px-5 py-12">
+        {/* Soft colour wash at the top, only on phones/tablets where the brand panel is hidden */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-64 bg-gradient-to-b from-brand/15 to-transparent lg:hidden" />
+
         <div className="absolute right-5 top-5">
           <ThemeToggle />
         </div>

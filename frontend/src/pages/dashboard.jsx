@@ -8,6 +8,7 @@ import api, { getErrorMessage } from '../api';
 import ThemeToggle from '../components/ThemeToggle.jsx';
 import TaskForm from '../components/TaskForm.jsx';
 import TaskItem from '../components/TaskItem.jsx';
+import DashboardBackdrop from '../components/DashboardBackdrop.jsx';
 
 const FILTERS = [
   { id: 'all', label: 'All' },
@@ -83,7 +84,9 @@ export default function Dashboard() {
     total === 0 ? 'Add your first task' : done === total ? 'All caught up' : `${total - done} to go`;
 
   return (
-    <div className="mx-auto max-w-3xl px-4 pb-20 pt-6">
+   <div className="mx-auto max-w-3xl px-4 pb-20 pt-6">
+  <DashboardBackdrop />
+  {/* ----- Top bar ----- */}
       {/* ----- Top bar ----- */}
       <header className="mb-8 flex items-center justify-between">
         <div className="flex items-center gap-2.5 text-xl font-extrabold">
